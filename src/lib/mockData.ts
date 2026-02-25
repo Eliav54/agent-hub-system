@@ -1,0 +1,176 @@
+import { Order, Store, User } from "./types";
+
+export const MOCK_USERS: User[] = [
+  {
+    id: "user-1",
+    email: "customer@jepeta.com",
+    name: "Yael Cohen",
+    role: "customer",
+  },
+  {
+    id: "user-2",
+    email: "agent@chinasource.com",
+    name: "Li Wei",
+    role: "agent",
+  },
+];
+
+export const MOCK_STORES: Store[] = [
+  {
+    id: "store-1",
+    user_id: "user-1",
+    store_name: "Jepeta",
+    shopify_url: "jepeta.myshopify.com",
+    connected: true,
+    connected_at: "2024-12-01T10:00:00Z",
+  },
+  {
+    id: "store-2",
+    user_id: "user-3",
+    store_name: "TrendyIsrael",
+    shopify_url: "trendyisrael.myshopify.com",
+    connected: true,
+    connected_at: "2024-12-15T08:30:00Z",
+  },
+];
+
+export const MOCK_ORDERS: Order[] = [
+  {
+    id: "ord-001",
+    store_id: "store-1",
+    store_name: "Jepeta",
+    order_number: "#1042",
+    date: "2025-01-18T09:30:00Z",
+    customer_name: "Noa Levi",
+    total: 189.99,
+    payment_status: "paid",
+    fulfillment_status: "unfulfilled",
+    items: 2,
+  },
+  {
+    id: "ord-002",
+    store_id: "store-1",
+    store_name: "Jepeta",
+    order_number: "#1043",
+    date: "2025-01-18T11:15:00Z",
+    customer_name: "Avi Mizrahi",
+    total: 74.5,
+    payment_status: "paid",
+    fulfillment_status: "unfulfilled",
+    items: 1,
+  },
+  {
+    id: "ord-003",
+    store_id: "store-1",
+    store_name: "Jepeta",
+    order_number: "#1044",
+    date: "2025-01-19T08:00:00Z",
+    customer_name: "Dana Shapira",
+    total: 312.0,
+    payment_status: "paid",
+    fulfillment_status: "unfulfilled",
+    items: 4,
+  },
+  {
+    id: "ord-004",
+    store_id: "store-1",
+    store_name: "Jepeta",
+    order_number: "#1045",
+    date: "2025-01-19T14:45:00Z",
+    customer_name: "Moshe Ben-David",
+    total: 55.0,
+    payment_status: "pending",
+    fulfillment_status: "unfulfilled",
+    items: 1,
+  },
+  {
+    id: "ord-005",
+    store_id: "store-1",
+    store_name: "Jepeta",
+    order_number: "#1046",
+    date: "2025-01-20T10:20:00Z",
+    customer_name: "Tamar Goldberg",
+    total: 240.0,
+    payment_status: "paid",
+    fulfillment_status: "unfulfilled",
+    items: 3,
+  },
+  {
+    id: "ord-006",
+    store_id: "store-1",
+    store_name: "Jepeta",
+    order_number: "#1047",
+    date: "2025-01-20T16:00:00Z",
+    customer_name: "Oren Katz",
+    total: 99.99,
+    payment_status: "paid",
+    fulfillment_status: "shipped",
+    items: 2,
+    tracking_number: "CN123456789HK",
+    shipped_at: "2025-01-21T09:00:00Z",
+  },
+  {
+    id: "ord-007",
+    store_id: "store-2",
+    store_name: "TrendyIsrael",
+    order_number: "#2031",
+    date: "2025-01-17T13:00:00Z",
+    customer_name: "Rivka Peretz",
+    total: 145.0,
+    payment_status: "paid",
+    fulfillment_status: "unfulfilled",
+    items: 2,
+  },
+  {
+    id: "ord-008",
+    store_id: "store-2",
+    store_name: "TrendyIsrael",
+    order_number: "#2032",
+    date: "2025-01-18T09:00:00Z",
+    customer_name: "Barak Nachum",
+    total: 88.0,
+    payment_status: "paid",
+    fulfillment_status: "unfulfilled",
+    items: 1,
+  },
+  {
+    id: "ord-009",
+    store_id: "store-2",
+    store_name: "TrendyIsrael",
+    order_number: "#2033",
+    date: "2025-01-19T17:30:00Z",
+    customer_name: "Hila Stern",
+    total: 420.0,
+    payment_status: "paid",
+    fulfillment_status: "unfulfilled",
+    items: 5,
+  },
+  {
+    id: "ord-010",
+    store_id: "store-2",
+    store_name: "TrendyIsrael",
+    order_number: "#2034",
+    date: "2025-01-20T12:15:00Z",
+    customer_name: "Yoni Friedman",
+    total: 67.5,
+    payment_status: "refunded",
+    fulfillment_status: "unfulfilled",
+    items: 1,
+  },
+];
+
+export const formatDate = (dateString: string): string => {
+  return new Date(dateString).toLocaleDateString("en-IL", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+};
+
+export const formatCurrency = (amount: number): string => {
+  return new Intl.NumberFormat("he-IL", {
+    style: "currency",
+    currency: "ILS",
+    minimumFractionDigits: 2,
+  }).format(amount);
+};
